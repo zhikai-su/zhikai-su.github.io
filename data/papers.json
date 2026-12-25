@@ -52,7 +52,10 @@
     "title": "Physics-Guided Pseudo-Infrared Generation with Material-Anchored Representation Learning for Construction Scene Segmentation",
     "venue": "Advanced Engineering Informatics",
     "venue_link": null,
-    "extra": null,
+    "extra": {
+      "en": "Accepted",
+      "zh": "已录用"
+    },
     "authors": [
       { "name": "Zhikai Su", "me": true },
       { "name": "Mengnan Shi", "corresponding": true },
@@ -106,7 +109,10 @@
       "label": "OpenReview",
       "url": "https://openreview.net/forum?id=euvTjBRqAT"
     },
-    "extra": null,
+    "extra": {
+      "en": "Accepted",
+      "zh": "已录用"
+    },
     "authors": [
       { "name": "Rui Cao", "cofirst": true },
       { "name": "Zhikai Su", "me": true, "cofirst": true },
@@ -196,7 +202,10 @@
       "label": "OpenReview",
       "url": "https://openreview.net/forum?id=ubKC2O6rQo"
     },
-    "extra": null,
+    "extra": {
+      "en": "Accepted",
+      "zh": "已录用"
+    },
     "authors": [
       { "name": "Tianyu Gao" },
       { "name": "Ruxuan Chen" },
