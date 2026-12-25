@@ -1,0 +1,239 @@
+[
+  {
+    "id": "infrared",
+    "title": "Physics-informed diffusion for visible-to-infrared domain translation of pavement crack images",
+    "venue": "Automation in Construction",
+    "venue_link": {
+      "label": "DOI",
+      "url": "https://doi.org/10.1016/j.autcon.2026.106780"
+    },
+    "extra": {
+      "en": "Vol. 183, 106780",
+      "zh": "第 183 卷，106780"
+    },
+    "authors": [
+      { "name": "Zhikai Su", "me": true },
+      { "name": "Mengnan Shi", "corresponding": true },
+      { "name": "Tianyu Gao" },
+      { "name": "Jiaqi Hao" },
+      { "name": "Hongtao Li" },
+      { "name": "Qiang Yao" }
+    ],
+    "preview": "assets/img/previews/physics-diffusion-preview.svg",
+    "preview_label": {
+      "en": "Physics-informed diffusion",
+      "zh": "物理约束扩散"
+    },
+    "figures": [
+      {
+        "file": "assets/img/papers/infrared/physics-diffusion.jpg",
+        "source": "https://doi.org/10.1016/j.autcon.2026.106780",
+        "label": { "en": "Physics-informed diffusion", "zh": "物理约束扩散" },
+        "number": { "en": "Fig. 7", "zh": "图 7" },
+        "info": {
+          "en": "The visible image conditions the denoising network. During training, TeVNet compares the physical components of real and generated infrared images to guide reconstruction.",
+          "zh": "可见光图像为去噪网络提供条件。训练时，TeVNet 分解真实与生成的红外图像，用物理分量之间的差异约束图像重建。"
+        }
+      },
+      {
+        "file": "assets/img/papers/infrared/cdgc.png",
+        "source": "https://doi.org/10.1016/j.autcon.2026.106780",
+        "label": { "en": "Full pipeline", "zh": "整体框架" },
+        "number": { "en": "Fig. 1", "zh": "图 1" },
+        "info": {
+          "en": "Channel-specific gamma correction prepares visible images for the diffusion model, which generates infrared images for crack segmentation.",
+          "zh": "对可见光图像的不同通道分别进行伽马校正，再使用扩散模型生成用于裂缝分割的红外图像。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "materials",
+    "title": "Physics-Guided Pseudo-Infrared Generation with Material-Anchored Representation Learning for Construction Scene Segmentation",
+    "venue": "Advanced Engineering Informatics",
+    "venue_link": null,
+    "extra": {
+      "en": "Accepted",
+      "zh": "已录用"
+    },
+    "authors": [
+      { "name": "Zhikai Su", "me": true },
+      { "name": "Mengnan Shi", "corresponding": true },
+      { "name": "Jiacheng Fang" },
+      { "name": "Hongtao Li" },
+      { "name": "Qiang Yao" }
+    ],
+    "preview": "assets/img/previews/mattev-preview.svg",
+    "preview_label": {
+      "en": "MatTeV",
+      "zh": "MatTeV 分解"
+    },
+    "figures": [
+      {
+        "file": "assets/img/papers/materials/mattev.png",
+        "source": "",
+        "label": { "en": "MatTeV", "zh": "MatTeV 分解" },
+        "number": { "en": "Fig. 2", "zh": "图 2" },
+        "info": {
+          "en": "MatTeV uses material masks and frequency constraints to separate emissivity, temperature and environmental radiation effects. A physical model reconstructs the infrared image from these components.",
+          "zh": "MatTeV 借助材料掩码与频率约束，分离发射率、温度和环境辐射对红外成像的影响，再用物理模型重建红外图像。"
+        }
+      },
+      {
+        "file": "assets/img/papers/materials/mattev-ldm.png",
+        "source": "",
+        "label": { "en": "MatTeV-LDM", "zh": "扩散训练" },
+        "number": { "en": "Fig. 3", "zh": "图 3" },
+        "info": {
+          "en": "During training, a frozen MatTeV model decomposes real and generated infrared images. The differences between their physical components guide the diffusion model.",
+          "zh": "训练时，固定参数的 MatTeV 分别分解真实红外图像和生成的伪红外图像，用物理分量之间的差异约束扩散模型。"
+        }
+      },
+      {
+        "file": "assets/img/papers/materials/materials-pipeline.png",
+        "source": "",
+        "label": { "en": "Full pipeline", "zh": "整体框架" },
+        "number": { "en": "Fig. 1", "zh": "图 1" },
+        "info": {
+          "en": "The physical representation learned by MatTeV guides pseudo-infrared generation. A fusion module combines the generated image and visible input for construction scene segmentation.",
+          "zh": "MatTeV 学习的物理表征引导伪红外图像生成。融合模块将伪红外图像与可见光输入结合，用于施工场景分割。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "wind",
+    "title": "Future-Query Wind Forecasting for Quadrotor Preview Control",
+    "venue": "ICLR 2027",
+    "venue_link": {
+      "label": "OpenReview",
+      "url": "https://openreview.net/forum?id=euvTjBRqAT"
+    },
+    "extra": {
+      "en": "Accepted · Co-first author",
+      "zh": "已录用 · 共同第一作者"
+    },
+    "authors": [
+      { "name": "Rui Cao", "cofirst": true },
+      { "name": "Zhikai Su", "me": true, "cofirst": true },
+      { "name": "Tianyu Gao" },
+      { "name": "Qiang Miao", "corresponding": true }
+    ],
+    "preview": "assets/img/previews/egocast-preview.svg",
+    "preview_label": {
+      "en": "EgoCast",
+      "zh": "EgoCast 架构"
+    },
+    "figures": [
+      {
+        "file": "assets/img/papers/wind/egocast.png",
+        "source": "https://openreview.net/forum?id=euvTjBRqAT",
+        "label": { "en": "EgoCast", "zh": "EgoCast 架构" },
+        "number": { "en": "Fig. 2", "zh": "图 2" },
+        "info": {
+          "en": "EgoCast combines a wind estimate from current measurements with two corrections learned from past observations. It queries the resulting field along possible flight paths.",
+          "zh": "EgoCast 根据当前观测估计基准风场，用历史观测修正当前偏差并预测未来变化，再沿候选飞行轨迹查询风场。"
+        }
+      },
+      {
+        "file": "assets/img/papers/wind/wind-query.png",
+        "source": "https://openreview.net/forum?id=euvTjBRqAT",
+        "label": { "en": "Future queries", "zh": "未来查询" },
+        "number": { "en": "Fig. 1", "zh": "图 1" },
+        "info": {
+          "en": "The quadrotor measures wind along its past trajectory. The controller needs forecasts at points on possible future paths.",
+          "zh": "四旋翼无人机沿已飞过的路径测风，控制器却需要知道未来候选路径上各点的风况。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "molecular",
+    "title": "Language-Informed Flow Matching for Trend-Guided Structure-Based 3D Molecular Generation",
+    "venue": "Findings of EMNLP 2026",
+    "venue_link": {
+      "label": "ACL Anthology",
+      "url": "https://aclanthology.org/2026.findings-emnlp.301/"
+    },
+    "extra": {
+      "en": "Co-first author",
+      "zh": "共同第一作者"
+    },
+    "authors": [
+      { "name": "Tianyu Gao", "cofirst": true },
+      { "name": "Zhikai Su", "me": true, "cofirst": true },
+      { "name": "Jiashu Li" },
+      { "name": "Wenjun Gao" },
+      { "name": "Zichuan Ying" },
+      { "name": "Zhe Zhao" },
+      { "name": "Fei Zhang", "corresponding": true },
+      { "name": "Ye Wei", "corresponding": true }
+    ],
+    "preview": "assets/img/previews/lift-scdr-preview.svg",
+    "preview_label": {
+      "en": "SCDR",
+      "zh": "SCDR 机制"
+    },
+    "figures": [
+      {
+        "file": "assets/img/papers/molecular/lift-scdr.png",
+        "source": "https://aclanthology.org/2026.findings-emnlp.301.pdf#page=6",
+        "label": { "en": "SCDR", "zh": "SCDR 机制" },
+        "number": { "en": "Fig. 3", "zh": "图 3" },
+        "info": {
+          "en": "SCDR uses the intermediate molecular structure to adjust how chemical information guides the next generation step.",
+          "zh": "SCDR 根据中间分子结构，动态调节化学信息对下一步生成过程的引导。"
+        }
+      },
+      {
+        "file": "assets/img/papers/molecular/lift-method.png",
+        "source": "https://aclanthology.org/2026.findings-emnlp.301.pdf#page=4",
+        "label": { "en": "LiFT framework", "zh": "LiFT 框架" },
+        "number": { "en": "Fig. 1", "zh": "图 1" },
+        "info": {
+          "en": "LiFT combines chemical information from a language model with geometric information from a protein binding pocket.",
+          "zh": "LiFT 将语言模型提供的化学信息与蛋白质结合口袋的几何信息相结合。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "manifold",
+    "title": "Latent Search Manifolds: Reusing Control Experience for PDE-Constrained Optimization",
+    "venue": "ICLR 2027",
+    "venue_link": {
+      "label": "OpenReview",
+      "url": "https://openreview.net/forum?id=ubKC2O6rQo"
+    },
+    "extra": {
+      "en": "Accepted",
+      "zh": "已录用"
+    },
+    "authors": [
+      { "name": "Tianyu Gao" },
+      { "name": "Ruxuan Chen" },
+      { "name": "Xinjian Xie" },
+      { "name": "Zhikai Su", "me": true },
+      { "name": "Zhe Zhao" },
+      { "name": "Wenjie Du" },
+      { "name": "Ye Wei", "corresponding": true }
+    ],
+    "preview": "assets/img/previews/latent-c-preview.svg",
+    "preview_label": {
+      "en": "Latent search",
+      "zh": "潜空间搜索"
+    },
+    "figures": [
+      {
+        "file": "assets/img/papers/manifold/manifold-wide.png",
+        "source": "https://openreview.net/forum?id=ubKC2O6rQo",
+        "label": { "en": "Latent search", "zh": "潜空间搜索" },
+        "number": { "en": "Fig. 1", "zh": "图 1" },
+        "info": {
+          "en": "Panel C shows how an autoencoder learns a search space from previous control solutions. The optimizer searches that space and decodes each candidate into a control for the new task.",
+          "zh": "图 C 展示自编码器如何从历史控制方案中学习搜索空间。优化器在该空间中搜索，再将候选点解码为新任务的控制方案。"
+        }
+      }
+    ]
+  }
+]
