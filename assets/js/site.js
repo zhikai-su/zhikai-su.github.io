@@ -187,12 +187,16 @@ if (viewer && typeof viewer.showModal === 'function') {
     });
   });
 
-  // Gentle idle prefetch of the 5 primary WebP figures (~358 KB total) unless Save-Data is on
+  // Defer gentle prefetch of primary figures until AFTER window load so hero portrait & fonts get 100% priority
   const saveData = navigator.connection && navigator.connection.saveData;
   if (!saveData) {
-    const idleWarm = () => thumbs.forEach(t => getPaperFigureUrls(t.closest('.paper'), true).forEach(preloadFigure));
-    if ('requestIdleCallback' in window) requestIdleCallback(idleWarm, { timeout: 2500 });
-    else setTimeout(idleWarm, 1200);
+    const startIdleWarm = () => {
+      const idleWarm = () => thumbs.forEach(t => getPaperFigureUrls(t.closest('.paper'), true).forEach(preloadFigure));
+      if ('requestIdleCallback' in window) requestIdleCallback(idleWarm, { timeout: 3000 });
+      else setTimeout(idleWarm, 1500);
+    };
+    if (document.readyState === 'complete') startIdleWarm();
+    else window.addEventListener('load', startIdleWarm, { once: true });
   }
 
   viewer.querySelector('.close').addEventListener('click', () => viewer.close());
