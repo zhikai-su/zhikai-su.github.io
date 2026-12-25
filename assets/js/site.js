@@ -71,7 +71,7 @@ window.addEventListener('afterprint', () => {
   });
 });
 
-// Fetch one full figure on demand. Each link also works without scripting.
+// Fetch full figures smoothly with caching, preloading, and zero stale-image flash.
 const viewer = document.querySelector('.viewer');
 if (viewer && typeof viewer.showModal === 'function') {
   const caption = viewer.querySelector('#figure-caption');
@@ -80,6 +80,37 @@ if (viewer && typeof viewer.showModal === 'function') {
   const source = viewer.querySelector('.caption-line a');
   const original = viewer.querySelector('.full-image');
   const panels = viewer.querySelector('.panels');
+
+  image.decoding = 'async';
+  const preloadCache = new Map();
+  let loadToken = 0;
+
+  function preloadFigure(url) {
+    if (!url || preloadCache.has(url)) return preloadCache.get(url);
+    const entry = { ready: false, promise: null };
+    const img = new Image();
+    img.decoding = 'async';
+    entry.promise = new Promise(resolve => {
+      const done = () => {
+        if (typeof img.decode === 'function') {
+          img.decode().catch(() => {}).finally(() => { entry.ready = true; resolve(); });
+        } else {
+          entry.ready = true;
+          resolve();
+        }
+      };
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', () => resolve(), { once: true });
+    });
+    img.src = url;
+    preloadCache.set(url, entry);
+    return entry;
+  }
+
+  function getPaperFigureUrls(paper, firstOnly = false) {
+    const btns = [...paper.querySelector('template').content.querySelectorAll('button[data-file]')];
+    return (firstOnly ? btns.slice(0, 1) : btns).map(b => b.dataset.file).filter(Boolean);
+  }
 
   function showFigure(selected) {
     const {file, number, info, source: href} = selected.dataset;
@@ -91,11 +122,35 @@ if (viewer && typeof viewer.showModal === 'function') {
     caption.replaceChildren(prefix, ' ', info);
     original.href = file;
     image.alt = info;
-    image.src = file;
     source.hidden = !href;
     if (href) source.href = href;
     else source.removeAttribute('href');
+
+    const token = ++loadToken;
+    const cached = preloadFigure(file);
+    if (cached && cached.ready) {
+      original.classList.remove('is-loading');
+      image.src = file;
+      image.classList.add('is-ready');
+      return;
+    }
+
+    image.classList.remove('is-ready');
+    original.classList.add('is-loading');
+    const loader = cached ? cached.promise : Promise.resolve();
+    loader.then(() => {
+      if (token !== loadToken) return;
+      image.src = file;
+      const reveal = () => {
+        if (token !== loadToken) return;
+        original.classList.remove('is-loading');
+        image.classList.add('is-ready');
+      };
+      if (typeof image.decode === 'function') image.decode().then(reveal, reveal);
+      else reveal();
+    });
   }
+
   panels.addEventListener('click', e => {
     const selected = e.target.closest('button');
     if (selected) showFigure(selected);
@@ -109,19 +164,37 @@ if (viewer && typeof viewer.showModal === 'function') {
     next.focus();
     showFigure(next);
   });
-  document.querySelectorAll('.figure').forEach(thumb => {
+
+  const thumbs = [...document.querySelectorAll('.figure')];
+  thumbs.forEach(thumb => {
+    const paper = thumb.closest('.paper');
+    const warmFirst = () => getPaperFigureUrls(paper, true).forEach(preloadFigure);
+    thumb.addEventListener('pointerenter', warmFirst, { once: true, passive: true });
+    thumb.addEventListener('focus', warmFirst, { once: true });
+    thumb.addEventListener('touchstart', warmFirst, { once: true, passive: true });
+
     thumb.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
-      const paper = thumb.closest('.paper');
       heading.textContent = paper.querySelector('h3').textContent;
       panels.replaceChildren(paper.querySelector('template').content.cloneNode(true));
       panels.hidden = panels.childElementCount < 2;
       showFigure(panels.firstElementChild);
       viewer.showModal();
       viewer.scrollTop = 0;
+      // Quietly preload sibling tabs for instant switching
+      getPaperFigureUrls(paper).forEach(preloadFigure);
     });
   });
+
+  // Gentle idle prefetch of the 5 primary WebP figures (~358 KB total) unless Save-Data is on
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (!saveData) {
+    const idleWarm = () => thumbs.forEach(t => getPaperFigureUrls(t.closest('.paper'), true).forEach(preloadFigure));
+    if ('requestIdleCallback' in window) requestIdleCallback(idleWarm, { timeout: 2500 });
+    else setTimeout(idleWarm, 1200);
+  }
+
   viewer.querySelector('.close').addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', e => {
     const bounds = viewer.getBoundingClientRect();

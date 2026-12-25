@@ -26,7 +26,7 @@
     },
     "figures": [
       {
-        "file": "assets/img/papers/infrared/physics-diffusion.jpg",
+        "file": "assets/img/papers/infrared/physics-diffusion.webp",
         "source": "https://doi.org/10.1016/j.autcon.2026.106780",
         "label": { "en": "Physics-informed diffusion", "zh": "物理约束扩散" },
         "number": { "en": "Fig. 7", "zh": "图 7" },
@@ -36,7 +36,7 @@
         }
       },
       {
-        "file": "assets/img/papers/infrared/cdgc.png",
+        "file": "assets/img/papers/infrared/cdgc.webp",
         "source": "https://doi.org/10.1016/j.autcon.2026.106780",
         "label": { "en": "Full pipeline", "zh": "整体框架" },
         "number": { "en": "Fig. 1", "zh": "图 1" },
@@ -70,7 +70,7 @@
     },
     "figures": [
       {
-        "file": "assets/img/papers/materials/mattev.png",
+        "file": "assets/img/papers/materials/mattev.webp",
         "source": "",
         "label": { "en": "MatTeV", "zh": "MatTeV 分解" },
         "number": { "en": "Fig. 2", "zh": "图 2" },
@@ -80,7 +80,7 @@
         }
       },
       {
-        "file": "assets/img/papers/materials/mattev-ldm.png",
+        "file": "assets/img/papers/materials/mattev-ldm.webp",
         "source": "",
         "label": { "en": "MatTeV-LDM", "zh": "扩散训练" },
         "number": { "en": "Fig. 3", "zh": "图 3" },
@@ -90,7 +90,7 @@
         }
       },
       {
-        "file": "assets/img/papers/materials/materials-pipeline.png",
+        "file": "assets/img/papers/materials/materials-pipeline.webp",
         "source": "",
         "label": { "en": "Full pipeline", "zh": "整体框架" },
         "number": { "en": "Fig. 1", "zh": "图 1" },
@@ -126,7 +126,7 @@
     },
     "figures": [
       {
-        "file": "assets/img/papers/wind/egocast.png",
+        "file": "assets/img/papers/wind/egocast.webp",
         "source": "https://openreview.net/forum?id=euvTjBRqAT",
         "label": { "en": "EgoCast", "zh": "EgoCast 架构" },
         "number": { "en": "Fig. 2", "zh": "图 2" },
@@ -136,7 +136,7 @@
         }
       },
       {
-        "file": "assets/img/papers/wind/wind-query.png",
+        "file": "assets/img/papers/wind/wind-query.webp",
         "source": "https://openreview.net/forum?id=euvTjBRqAT",
         "label": { "en": "Future queries", "zh": "未来查询" },
         "number": { "en": "Fig. 1", "zh": "图 1" },
@@ -173,7 +173,7 @@
     },
     "figures": [
       {
-        "file": "assets/img/papers/molecular/lift-scdr.png",
+        "file": "assets/img/papers/molecular/lift-scdr.webp",
         "source": "https://aclanthology.org/2026.findings-emnlp.301.pdf#page=6",
         "label": { "en": "SCDR", "zh": "SCDR 机制" },
         "number": { "en": "Fig. 3", "zh": "图 3" },
@@ -183,7 +183,7 @@
         }
       },
       {
-        "file": "assets/img/papers/molecular/lift-method.png",
+        "file": "assets/img/papers/molecular/lift-method.webp",
         "source": "https://aclanthology.org/2026.findings-emnlp.301.pdf#page=4",
         "label": { "en": "LiFT framework", "zh": "LiFT 框架" },
         "number": { "en": "Fig. 1", "zh": "图 1" },
@@ -222,7 +222,7 @@
     },
     "figures": [
       {
-        "file": "assets/img/papers/manifold/manifold-wide.png",
+        "file": "assets/img/papers/manifold/manifold-wide.webp",
         "source": "https://openreview.net/forum?id=ubKC2O6rQo",
         "label": { "en": "Latent search", "zh": "潜空间搜索" },
         "number": { "en": "Fig. 1", "zh": "图 1" },

@@ -201,8 +201,22 @@ html:has(.viewer[open]) { overflow: hidden; }
 .panels[hidden] { display: none; }
 .panels button { border-bottom: 2px solid transparent; font-size: 1rem; color: var(--muted); font-weight: 610; padding: .62rem 0; }
 .panels button[aria-pressed="true"], .panels button:hover { color: var(--blue); border-color: var(--blue); }
-.full-image { display: grid; place-items: center; margin-block: 1rem; cursor: zoom-in; }
-.viewer img { width: 100%; height: auto; max-height: 52vh; object-fit: contain; }
+.figure, .panels button { touch-action: manipulation; }
+.full-image { position: relative; display: grid; place-items: center; margin-block: 1rem; min-height: clamp(13rem, 34vh, 21rem); border-radius: .5rem; background: #f8fafd; cursor: zoom-in; }
+.full-image.is-loading::before {
+  content: ''; position: absolute; width: 1.9rem; height: 1.9rem;
+  border-radius: 50%; border: 2.5px solid #d5e1f2; border-top-color: var(--blue);
+  animation: fig-spin .72s linear infinite;
+}
+@keyframes fig-spin { to { transform: rotate(360deg); } }
+.viewer img { width: 100%; height: auto; max-height: 52vh; object-fit: contain; opacity: 0; transition: opacity .18s ease; }
+.viewer img.is-ready { opacity: 1; }
+.viewer[open] { animation: viewer-in .16s ease-out; }
+@keyframes viewer-in { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .viewer[open], .full-image.is-loading::before { animation: none; }
+  .viewer img { transition: none; }
+}
 #figure-caption strong { font-weight: 620; color: var(--ink); margin-right: .22rem; }
 @media screen and (max-width: 730px) {
   .viewer { padding: 1rem; }
