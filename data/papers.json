@@ -52,10 +52,7 @@
     "title": "Physics-Guided Pseudo-Infrared Generation with Material-Anchored Representation Learning for Construction Scene Segmentation",
     "venue": "Advanced Engineering Informatics",
     "venue_link": null,
-    "extra": {
-      "en": "Accepted",
-      "zh": "已录用"
-    },
+    "extra": null,
     "authors": [
       { "name": "Zhikai Su", "me": true },
       { "name": "Mengnan Shi", "corresponding": true },
@@ -109,10 +106,7 @@
       "label": "OpenReview",
       "url": "https://openreview.net/forum?id=euvTjBRqAT"
     },
-    "extra": {
-      "en": "Accepted · Co-first author",
-      "zh": "已录用 · 共同第一作者"
-    },
+    "extra": null,
     "authors": [
       { "name": "Rui Cao", "cofirst": true },
       { "name": "Zhikai Su", "me": true, "cofirst": true },
@@ -155,10 +149,7 @@
       "label": "ACL Anthology",
       "url": "https://aclanthology.org/2026.findings-emnlp.301/"
     },
-    "extra": {
-      "en": "Co-first author",
-      "zh": "共同第一作者"
-    },
+    "extra": null,
     "authors": [
       { "name": "Tianyu Gao", "cofirst": true },
       { "name": "Zhikai Su", "me": true, "cofirst": true },
@@ -205,10 +196,7 @@
       "label": "OpenReview",
       "url": "https://openreview.net/forum?id=ubKC2O6rQo"
     },
-    "extra": {
-      "en": "Accepted",
-      "zh": "已录用"
-    },
+    "extra": null,
     "authors": [
       { "name": "Tianyu Gao" },
       { "name": "Ruxuan Chen" },
